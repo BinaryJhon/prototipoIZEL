@@ -57,7 +57,7 @@ export function IzelitasDisplay() {
         filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
       }}>
         <Image 
-          src="/moneda/Izelita.png" 
+          src="/Moneda/Izelita.png" 
           alt="Izelita" 
           fill 
           style={{ objectFit: 'contain' }}

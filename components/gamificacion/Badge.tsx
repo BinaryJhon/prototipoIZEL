@@ -85,7 +85,7 @@ export function Badge({ mascota, desbloqueada, activa = false, onClick }: Props)
               position: 'relative'
             }}>
               <Image
-                src="/moneda/Izelita.png"
+                src="/Moneda/Izelita.png"
                 alt="I"
                 fill
                 style={{ objectFit: 'contain' }}
