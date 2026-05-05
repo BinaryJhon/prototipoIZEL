@@ -104,9 +104,7 @@ ${contexto}
 // ─── HANDLER (VERTEX AI) ─────────────────────────────────────
 
 const ai = new GoogleGenAI({
-  vertexai: true,
-  project: 'prototipo-izel',
-  location: 'us-central1'
+    apiKey: process.env.GEMINI_API_KEY!
 })
 
 export async function POST(req: NextRequest) {
