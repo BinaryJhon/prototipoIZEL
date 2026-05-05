@@ -71,6 +71,14 @@ export function countEvents(type: EventType): number {
   return getEvents().filter(e => e.type === type).length
 }
 
+// Cuántos eventos de un tipo específico tiene el usuario el día de hoy
+export function countEventsToday(type: EventType): number {
+  const events = getEvents()
+  if (events.length === 0) return 0
+  const today = new Date().toDateString()
+  return events.filter(e => e.type === type && new Date(e.timestamp).toDateString() === today).length
+}
+
 // Último evento de un tipo específico
 export function getLastEvent(type: EventType): IzelEvent | null {
   const filtered = getEvents().filter(e => e.type === type)

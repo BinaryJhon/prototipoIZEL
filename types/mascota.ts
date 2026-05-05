@@ -1,6 +1,7 @@
 export type MascotaId =
   | 'aguila-real'
   | 'ajolote'
+  | 'ajolote-lejendario'
   | 'cacomixtle'
   | 'cenzontle'
   | 'iguana-espinosa'
@@ -41,6 +42,6 @@ export interface Mascota {
   personalidad: PersonalidadTono
   descripcion: string     // frase corta de personalidad
   edadIdeal: string       // ej: '18-25'
-  desbloqueaEnDia?: number // undefined = disponible desde inicio
+  precio?: number         // undefined = disponible desde inicio (0)
   seleccionable: boolean  // true = las 4 iniciales
 }

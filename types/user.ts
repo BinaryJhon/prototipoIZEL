@@ -7,6 +7,8 @@ export interface UserProfile {
   mascotaId: string
   creadoEn: number // timestamp
   correo?: string  // se captura al final, opcional
+  izelitas: number // Moneda del juego
+  mascotasCompradas: string[] // IDs de mascotas compradas
 }
 
 export interface BodyState {

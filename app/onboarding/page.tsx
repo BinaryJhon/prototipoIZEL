@@ -79,6 +79,8 @@ export default function Onboarding() {
       ageGroup:  getAgeGroup(edadNum),
       mascotaId: mascotaElegida.id,
       creadoEn:  Date.now(),
+      izelitas:  0,
+      mascotasCompradas: [mascotaElegida.id],
     }
 
     saveUserProfile(profile)
@@ -147,7 +149,7 @@ export default function Onboarding() {
 
         {/* ── PASO 1: NOMBRE ── */}
         {paso === 1 && (
-          <div>
+          <div style={{ background: '#FFFFFF', padding: '40px 32px', borderRadius: '24px', boxShadow: '0 12px 40px rgba(42,90,59,0.08)' }}>
             <p style={{ fontSize: '11px', letterSpacing: '4px', textTransform: 'uppercase', fontWeight: 600, opacity: 0.5, marginBottom: '16px' }}>
               Paso 1 de 3
             </p>
@@ -213,7 +215,7 @@ export default function Onboarding() {
 
         {/* ── PASO 2: EDAD ── */}
         {paso === 2 && (
-          <div>
+          <div style={{ background: '#FFFFFF', padding: '40px 32px', borderRadius: '24px', boxShadow: '0 12px 40px rgba(42,90,59,0.08)' }}>
             <p style={{ fontSize: '11px', letterSpacing: '4px', textTransform: 'uppercase', fontWeight: 600, opacity: 0.5, marginBottom: '16px' }}>
               Paso 2 de 3
             </p>
@@ -312,7 +314,7 @@ export default function Onboarding() {
 
         {/* ── PASO 3: MASCOTA ── */}
         {paso === 3 && (
-          <div>
+          <div style={{ background: '#FFFFFF', padding: '40px 24px', borderRadius: '24px', boxShadow: '0 12px 40px rgba(42,90,59,0.08)' }}>
             <p style={{ fontSize: '11px', letterSpacing: '4px', textTransform: 'uppercase', fontWeight: 600, opacity: 0.5, marginBottom: '16px' }}>
               Paso 3 de 3
             </p>
@@ -343,14 +345,14 @@ export default function Onboarding() {
                     key={mascota.id}
                     onClick={() => setMascota(mascota)}
                     style={{
-                      background: esElegida ? '#2A5A3B' : '#FFFFFF',
+                      background: esElegida ? '#2A5A3B' : '#F8FBF9',
                       border: esSugerida && !esElegida
                         ? '2px solid #4CA861'
                         : esElegida
                           ? '2px solid #2A5A3B'
-                          : '1px solid rgba(42,90,59,0.15)',
+                          : '1px solid rgba(42,90,59,0.1)',
                       borderRadius: '12px',
-                      padding: '20px 16px',
+                      padding: '20px 12px',
                       cursor: 'pointer',
                       transition: 'all 0.3s ease',
                       textAlign: 'center',
@@ -373,18 +375,19 @@ export default function Onboarding() {
                         padding: '3px 10px',
                         borderRadius: '20px',
                         whiteSpace: 'nowrap',
+                        zIndex: 10
                       }}>
                         Para ti
                       </span>
                     )}
 
                     {/* Imagen */}
-                    <div style={{ position: 'relative', width: '80px', height: '80px', margin: '0 auto 12px' }}>
+                    <div style={{ position: 'relative', width: '70px', height: '70px', margin: '0 auto 12px' }}>
                       <Image
                         src={mascota.imagen}
                         alt={mascota.nombre}
                         fill
-                        sizes="80px"
+                        sizes="70px"
                         style={{ objectFit: 'contain' }}
                       />
                     </div>
@@ -403,9 +406,9 @@ export default function Onboarding() {
 
                     {/* Descripción */}
                     <p style={{
-                      fontSize: '11px',
+                      fontSize: '10px',
                       color: esElegida ? 'rgba(248,244,235,0.7)' : 'rgba(42,90,59,0.55)',
-                      lineHeight: 1.5,
+                      lineHeight: 1.4,
                     }}>
                       {mascota.descripcion}
                     </p>
@@ -418,16 +421,16 @@ export default function Onboarding() {
               <button
                 onClick={() => irAlPaso(2)}
                 style={{
-                  padding: '16px',
-                  background: 'transparent',
+                  padding: '16px 24px',
+                  background: 'rgba(42,90,59,0.05)',
                   color: '#2A5A3B',
-                  border: '1px solid rgba(42,90,59,0.2)',
-                  borderRadius: '4px',
+                  border: '1px solid rgba(42,90,59,0.1)',
+                  borderRadius: '8px',
                   fontSize: '13px',
                   fontWeight: 600,
-                  letterSpacing: '2px',
                   cursor: 'pointer',
                   fontFamily: 'var(--font-dm-sans)',
+                  transition: 'all 0.2s ease'
                 }}
               >
                 ←
@@ -438,10 +441,10 @@ export default function Onboarding() {
                 style={{
                   flex: 1,
                   padding: '16px',
-                  background: mascotaElegida ? '#4CA861' : 'rgba(42,90,59,0.1)',
+                  background: mascotaElegida ? '#2A5A3B' : 'rgba(42,90,59,0.1)',
                   color: mascotaElegida ? '#FFFFFF' : 'rgba(42,90,59,0.3)',
                   border: 'none',
-                  borderRadius: '4px',
+                  borderRadius: '8px',
                   fontSize: '13px',
                   fontWeight: 600,
                   letterSpacing: '2px',
@@ -449,7 +452,7 @@ export default function Onboarding() {
                   cursor: mascotaElegida ? 'pointer' : 'not-allowed',
                   transition: 'all 0.3s ease',
                   fontFamily: 'var(--font-dm-sans)',
-                  boxShadow: mascotaElegida ? '0 0 12px rgba(76,168,97,0.4)' : 'none',
+                  boxShadow: mascotaElegida ? '0 8px 24px rgba(42,90,59,0.2)' : 'none',
                 }}
               >
                 Comenzar

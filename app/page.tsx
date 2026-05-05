@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Heart, Zap, ShieldCheck, Target, BarChart3, MessageCircle } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -9,7 +10,7 @@ export default function Home() {
       {/* HERO */}
       <section
         className="flex flex-col items-center justify-center text-center px-6"
-        style={{ padding: "80px 48px 72px", borderBottom: "1px solid rgba(42,90,59,0.2)" }}
+        style={{ padding: "60px 24px", borderBottom: "1px solid rgba(42,90,59,0.2)" }}
       >
         <p
           style={{
@@ -23,7 +24,7 @@ export default function Home() {
         >
           Bienestar · Autoconocimiento
         </p>
-        <div style={{ position: "relative", width: "340px", height: "340px", marginBottom: "32px" }}>
+        <div style={{ position: "relative", width: "100%", maxWidth: "340px", height: "240px", marginBottom: "24px" }}>
           <Image src="/logo.png" alt="IZEL Logo" fill sizes="340px" style={{ objectFit: "contain" }} priority />
         </div>
         <p
@@ -44,8 +45,8 @@ export default function Home() {
       </section>
 
       {/* PROBLEMA + SOLUCIÓN */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", background: "rgba(42,90,59,0.1)", gap: "1px" }}>
-        <section style={{ backgroundColor: "#2A5A3B", padding: "64px 48px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr", background: "rgba(42,90,59,0.1)", gap: "1px" }}>
+        <section style={{ backgroundColor: "#2A5A3B", padding: "48px 24px" }}>
           <div style={{ width: "32px", height: "2px", background: "rgba(248,244,235,0.4)", marginBottom: "24px" }} />
           <p style={{ fontSize: "11px", letterSpacing: "3px", textTransform: "uppercase", color: "rgba(248,244,235,0.7)", fontWeight: 700, marginBottom: "20px" }}>
             El problema
@@ -53,11 +54,11 @@ export default function Home() {
           <h2
             style={{
               fontFamily: "var(--font-playfair)",
-              fontSize: "42px",
+              fontSize: "32px",
               fontWeight: 700,
               fontStyle: "italic",
               color: "#F8F4EB",
-              marginBottom: "28px",
+              marginBottom: "20px",
               lineHeight: 1.15,
             }}
           >
@@ -69,7 +70,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#2A5A3B", padding: "64px 48px", borderLeft: "1px solid rgba(248,244,235,0.05)" }}>
+        <section style={{ backgroundColor: "#2A5A3B", padding: "48px 24px", borderTop: "1px solid rgba(248,244,235,0.05)" }}>
           <div style={{ width: "32px", height: "2px", background: "rgba(248,244,235,0.4)", marginBottom: "24px" }} />
           <p style={{ fontSize: "11px", letterSpacing: "3px", textTransform: "uppercase", color: "rgba(248,244,235,0.7)", fontWeight: 700, marginBottom: "20px" }}>
             La solución
@@ -77,11 +78,11 @@ export default function Home() {
           <h2
             style={{
               fontFamily: "var(--font-playfair)",
-              fontSize: "42px",
+              fontSize: "32px",
               fontWeight: 700,
               fontStyle: "italic",
               color: "#F8F4EB",
-              marginBottom: "28px",
+              marginBottom: "20px",
               lineHeight: 1.15,
             }}
           >
@@ -94,8 +95,109 @@ export default function Home() {
         </section>
       </div>
 
+      {/* METODOLOGÍA */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr", borderBottom: "1px solid rgba(42,90,59,0.1)", background: "transparent" }}>
+        <section style={{ padding: "48px 24px" }}>
+          <div style={{ width: "32px", height: "2px", background: "rgba(42,90,59,0.4)", marginBottom: "24px" }} />
+          <p style={{ fontSize: "11px", letterSpacing: "3px", textTransform: "uppercase", color: "rgba(42,90,59,0.7)", fontWeight: 700, marginBottom: "20px" }}>
+            Metodología
+          </p>
+          <h2
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "32px",
+              fontWeight: 700,
+              fontStyle: "italic",
+              color: "#2A5A3B",
+              marginBottom: "20px",
+              lineHeight: 1.15,
+            }}
+          >
+            El equilibrio<br />en seis ejes
+          </h2>
+          <div style={{ fontSize: "18px", fontWeight: 400, color: "rgba(42,90,59,0.8)", lineHeight: 1.8 }}>
+            <p>No medimos pasos, medimos vida. IZEL analiza tu día a través de seis dimensiones clave para ofrecerte una visión real de tu salud física y mental.</p>
+            <p style={{ marginTop: "16px", color: "#2A5A3B", fontWeight: 600 }}>Un enfoque verdaderamente integral.</p>
+          </div>
+        </section>
+
+        <section style={{ padding: "48px 24px", borderTop: "1px solid rgba(42,90,59,0.1)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 24px" }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: "#2A5A3B" }}>
+                <Heart size={28} opacity={0.6} />
+                <span style={{ fontWeight: 600, fontSize: '18px' }}>Ánimo</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: "#2A5A3B" }}>
+                <Zap size={28} opacity={0.6} />
+                <span style={{ fontWeight: 600, fontSize: '18px' }}>Movimiento</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: "#2A5A3B" }}>
+                <ShieldCheck size={28} opacity={0.6} />
+                <span style={{ fontWeight: 600, fontSize: '18px' }}>Nutrición</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: "#2A5A3B" }}>
+                <Target size={28} opacity={0.6} />
+                <span style={{ fontWeight: 600, fontSize: '18px' }}>Mente</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: "#2A5A3B" }}>
+                <BarChart3 size={28} opacity={0.6} />
+                <span style={{ fontWeight: 600, fontSize: '18px' }}>Constancia</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: "#2A5A3B" }}>
+                <MessageCircle size={28} opacity={0.6} />
+                <span style={{ fontWeight: 600, fontSize: '18px' }}>Conexión</span>
+              </div>
+           </div>
+        </section>
+      </div>
+
+      {/* HERRAMIENTAS */}
+      <section style={{ padding: "48px 24px", borderBottom: "1px solid rgba(42,90,59,0.1)" }}>
+        <div style={{ width: "32px", height: "2px", background: "rgba(42,90,59,0.4)", marginBottom: "24px", marginLeft: "auto", marginRight: "auto" }} />
+        <p style={{ fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "rgba(42,90,59,0.55)", fontWeight: 700, marginBottom: "20px", textAlign: "center" }}>
+          Herramientas
+        </p>
+        <h2
+          style={{
+            fontFamily: "var(--font-playfair)",
+            fontSize: "30px",
+            fontWeight: 700,
+            fontStyle: "italic",
+            color: "#2A5A3B",
+            marginBottom: "36px",
+            textAlign: "center"
+          }}
+        >
+          Todo en un solo lugar
+        </h2>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '48px', maxWidth: '1000px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ marginBottom: '20px', color: '#2A5A3B', opacity: 0.8, display: 'flex', justifyContent: 'center' }}>
+              <MessageCircle size={42} />
+            </div>
+            <h3 style={{ fontFamily: 'var(--font-playfair)', fontSize: '26px', fontStyle: 'italic', fontWeight: 700, marginBottom: '12px', color: '#2A5A3B' }}>Chat Consciente</h3>
+            <p style={{ fontSize: '16px', color: 'rgba(42,90,59,0.7)', lineHeight: 1.6 }}>Habla con tu guía sobre tu día. Nuestra IA detecta automáticamente tus comidas y estado de ánimo.</p>
+          </div>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ marginBottom: '20px', color: '#2A5A3B', opacity: 0.8, display: 'flex', justifyContent: 'center' }}>
+              <Target size={42} />
+            </div>
+            <h3 style={{ fontFamily: 'var(--font-playfair)', fontSize: '26px', fontStyle: 'italic', fontWeight: 700, marginBottom: '12px', color: '#2A5A3B' }}>Foco Profundo</h3>
+            <p style={{ fontSize: '16px', color: 'rgba(42,90,59,0.7)', lineHeight: 1.6 }}>Sesiones de concentración inspiradas en ritmos naturales para mejorar tu productividad.</p>
+          </div>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ marginBottom: '20px', color: '#2A5A3B', opacity: 0.8, display: 'flex', justifyContent: 'center' }}>
+              <BarChart3 size={42} />
+            </div>
+            <h3 style={{ fontFamily: 'var(--font-playfair)', fontSize: '26px', fontStyle: 'italic', fontWeight: 700, marginBottom: '12px', color: '#2A5A3B' }}>Progreso Real</h3>
+            <p style={{ fontSize: '16px', color: 'rgba(42,90,59,0.7)', lineHeight: 1.6 }}>Visualiza cómo tus acciones diarias afectan tu salud avanzada, desde el estrés hasta tu energía.</p>
+          </div>
+        </div>
+      </section>
+
       {/* MASCOTAS */}
-      <section style={{ padding: "64px 48px" }}>
+      <section style={{ padding: "48px 24px" }}>
         <div style={{ width: "32px", height: "2px", background: "rgba(42,90,59,0.4)", marginBottom: "24px" }} />
         <p style={{ fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "rgba(42,90,59,0.55)", fontWeight: 700, marginBottom: "20px" }}>
           Tu compañero
@@ -112,7 +214,7 @@ export default function Home() {
         >
           Elige tu guía
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "12px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: "12px" }}>
           {[
             { image: "/animales/Aguila Real.png", name: "Águila Real" },
             { image: "/animales/Ajolote Oficial.png", name: "Ajolote", scale: 1.3 },
@@ -174,7 +276,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section style={{ padding: "80px 48px", textAlign: "center", backgroundColor: "#2A5A3B" }}>
+      <section style={{ padding: "60px 24px", textAlign: "center", backgroundColor: "#2A5A3B" }}>
         <p
           style={{
             fontFamily: "var(--font-playfair)",

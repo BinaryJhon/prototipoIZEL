@@ -5,25 +5,25 @@ import { getEvents, getDaysActive, countEvents } from '@/lib/events'
 
 // Calcula los 6 ejes del hexágono a partir de los eventos del usuario
 export function calcularHexagono(): HexagonDimensions {
-  const mensajes      = countEvents('message_sent')
-  const misiones      = countEvents('mission_completed')
-  const focusOk       = countEvents('focus_completed')
-  const focusMal      = countEvents('focus_interrupted')
-  const comidas       = countEvents('food_logged')
-  const dias          = getDaysActive()
+  const mensajes = countEvents('message_sent')
+  const misiones = countEvents('mission_completed')
+  const focusOk = countEvents('focus_completed')
+  const focusMal = countEvents('focus_interrupted')
+  const comidas = countEvents('food_logged')
+  const dias = getDaysActive()
 
   return {
     // Ánimo → qué tanto interactúa con la mascota
-    animo: calcularAnimo(mensajes),
+    animo: calcularAnimo(mensajes, countEvents('mood_logged')),
 
     // Movimiento → misiones completadas
-    movimiento: calcularMovimiento(misiones),
+    movimiento: calcularMovimiento(misiones, countEvents('exercise_logged')),
 
     // Nutrición → veces que registró comida
     nutricion: calcularNutricion(comidas),
 
     // Mente → sesiones de foco completadas vs interrumpidas
-    mente: calcularMente(focusOk, focusMal),
+    mente: calcularMente(focusOk, focusMal, countEvents('sleep_logged') + countEvents('mood_logged')),
 
     // Constancia → días activos en la app
     constancia: calcularConstancia(dias),
@@ -40,29 +40,24 @@ function escalar(valor: number, maximo: number): number {
   return Math.min(100, Math.round((valor / maximo) * 100))
 }
 
-function calcularAnimo(mensajes: number): number {
-  // 20 mensajes = 100% de ánimo
-  return escalar(mensajes, 20)
+function calcularAnimo(mensajes: number, moods: number): number {
+  // Combinación de cantidad de charla + calidad emocional
+  return escalar(mensajes + moods * 2, 25)
 }
 
-function calcularMovimiento(misiones: number): number {
-  // 10 misiones = 100% de movimiento
-  return escalar(misiones, 10)
+function calcularMovimiento(misiones: number, ejercicios: number): number {
+  return escalar(misiones + ejercicios * 2, 8)
 }
 
 function calcularNutricion(comidas: number): number {
-  // 14 registros (2 por día durante 7 días) = 100%
-  return escalar(comidas, 14)
+  return escalar(comidas, 12)
 }
 
-function calcularMente(focusOk: number, focusMal: number): number {
+function calcularMente(focusOk: number, focusMal: number, paz: number): number {
   const total = focusOk + focusMal
-  if (total === 0) return 0
-
-  // Penaliza las interrupciones
-  const ratio = focusOk / total
-  const base  = escalar(focusOk, 8)
-  return Math.round(base * ratio)
+  const ratio = total === 0 ? 1 : focusOk / total
+  const base = focusOk + paz * 1.5
+  return Math.round(escalar(base, 10) * ratio)
 }
 
 function calcularConstancia(dias: number): number {
@@ -79,11 +74,11 @@ function calcularConexion(
 ): number {
   // Promedio ponderado de todas las dimensiones
   const pesos = [
-    { valor: calcularAnimo(mensajes),      peso: 0.2 },
-    { valor: calcularMovimiento(misiones), peso: 0.2 },
-    { valor: calcularNutricion(comidas),   peso: 0.2 },
-    { valor: calcularMente(focus, 0),      peso: 0.2 },
-    { valor: calcularConstancia(dias),     peso: 0.2 },
+    { valor: calcularAnimo(mensajes, countEvents('mood_logged')), peso: 0.2 },
+    { valor: calcularMovimiento(misiones, countEvents('exercise_logged')), peso: 0.2 },
+    { valor: calcularNutricion(comidas), peso: 0.2 },
+    { valor: calcularMente(focus, 0, countEvents('mood_logged')), peso: 0.2 },
+    { valor: calcularConstancia(dias), peso: 0.2 },
   ]
 
   return Math.round(
@@ -98,16 +93,16 @@ export function calcularHealthMetrics(): HealthMetrics {
   const hex = calcularHexagono()
 
   return {
-    energyLevel:      hex.animo,
-    stressLevel:      Math.max(0, 100 - hex.mente),   // más foco = menos estrés
-    activityLevel:    hex.movimiento,
+    energyLevel: hex.animo,
+    stressLevel: Math.max(0, 100 - hex.mente),   // más foco = menos estrés
+    activityLevel: hex.movimiento,
     nutritionQuality: hex.nutricion,
-    calories:         simularCalorias(hex.nutricion),
-    hydration:        simularHidratacion(hex.constancia),
-    sleepQuality:     simularSueno(hex.mente),
-    heartRate:        simularFrecuencia(hex.movimiento),
-    digestion:        simularDigestion(hex.nutricion),
-    inflammation:     simularInflamacion(hex.mente, hex.nutricion),
+    calories: simularCalorias(hex.nutricion),
+    hydration: simularHidratacion(hex.constancia),
+    sleepQuality: simularSueno(hex.mente),
+    heartRate: simularFrecuencia(hex.movimiento),
+    digestion: simularDigestion(hex.nutricion),
+    inflammation: simularInflamacion(hex.mente, hex.nutricion),
   }
 }
 
@@ -120,8 +115,8 @@ export function calcularAdvancedMetrics(): AdvancedMetrics {
   return {
     bloodPressure: {
       // Estrés alto → presión alta
-      sistolica:  Math.round(110 + (100 - hex.mente) * 0.3),
-      diastolica: Math.round(70  + (100 - hex.mente) * 0.15),
+      sistolica: Math.round(110 + (100 - hex.mente) * 0.3),
+      diastolica: Math.round(70 + (100 - hex.mente) * 0.15),
     },
     // Mala nutrición → triglicéridos altos
     triglycerides: Math.round(150 + (100 - hex.nutricion) * 0.8),
@@ -140,9 +135,9 @@ export function calcularBodyState(): BodyState {
   const hex = calcularHexagono()
 
   return {
-    digestion:  hex.nutricion,
+    digestion: hex.nutricion,
     stressLoad: Math.max(0, 100 - hex.mente),
-    energy:     hex.animo,
+    energy: hex.animo,
   }
 }
 
@@ -173,4 +168,34 @@ function simularDigestion(nutricion: number): number {
 function simularInflamacion(mente: number, nutricion: number): number {
   // Más estrés + peor nutrición = más inflamación
   return Math.round(((100 - mente) + (100 - nutricion)) / 2)
+}
+
+// ─── IZELITAS ────────────────────────────────────────────────
+
+import { getUserProfile, saveUserProfile } from '@/lib/session'
+
+export function getIzelitas(): number {
+  const profile = getUserProfile()
+  return profile?.izelitas ?? 0
+}
+
+export function addIzelitas(amount: number): void {
+  const profile = getUserProfile()
+  if (profile) {
+    profile.izelitas = (profile.izelitas ?? 0) + amount
+    saveUserProfile(profile)
+  }
+}
+
+export function spendIzelitas(amount: number): boolean {
+  const profile = getUserProfile()
+  if (profile) {
+    const current = profile.izelitas ?? 0
+    if (current >= amount) {
+      profile.izelitas = current - amount
+      saveUserProfile(profile)
+      return true
+    }
+  }
+  return false
 }
