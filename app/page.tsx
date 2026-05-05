@@ -308,7 +308,7 @@ export default function Home() {
             transition: "all 0.3s ease"
           }}
         >
-          Probar demo
+          Comenzar ahora.
         </a>
       </section>
     </main >
