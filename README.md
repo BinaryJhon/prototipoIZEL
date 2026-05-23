@@ -1,33 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IZEL — AI Emotional & Wellness App
 
-## Getting Started
+IZEL es una aplicación web que combina inteligencia artificial y mascotas virtuales 
+para ayudarte a mejorar tu salud emocional y hábitos saludables, basada en la 
+conexión intestino-cerebro.
 
-First, run the development server:
+## Características
+
+- 🐾 Mascotas virtuales que desbloqueas según tu progreso
+- 🤖 Conversaciones con IA usando Google Gemini API
+- 💚 Seguimiento de hábitos saludables
+- 📱 Diseño responsivo para móvil y escritorio
+
+## Stack Tecnológico
+
+- **Framework:** Next.js 14 + TypeScript
+- **IA:** Google Gemini API
+- **Estilos:** Tailwind CSS
+- **Deploy:** Vercel
+
+## Demo en vivo
+
+[prototipo-izel.vercel.app](https://prototipo-izel.vercel.app)
+
+## Instalación
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/BinaryJhon/prototipoIZEL
+cd prototipoIZEL
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Autores
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Jhonatan Zapata** — [LinkedIn](https://linkedin.com/in/jhonatan-jared-zapata-carrillo-a77056321) 
+| [GitHub](https://github.com/BinaryJhon)
+**Claudia Najera** - [GirtHub](https://github.com/claudiajoce127)
+**Hector Rodarte**
+[GitHub](https://github.com/TejonMielero)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 
